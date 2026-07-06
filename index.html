@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日の運勢｜デジタルおみくじ（無料・毎日1回）</title>
+<meta name="description" content="毎日ひける無料のデジタルおみくじ。今日の運勢・ラッキーカラー・ラッキーアイテム・今日のひとことがわかります。登録不要、結果はシェアできます。">
+<link rel="canonical" href="https://nc16e113-hue.github.io/omikuji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="今日の運勢おみくじ">
+<meta property="og:title" content="今日の運勢｜デジタルおみくじ">
+<meta property="og:description" content="毎日ひける無料のおみくじ。今日の運勢・ラッキーカラー・アイテム・ひとことがわかる。結果をシェアして友達と比べよう。">
+<meta property="og:url" content="https://nc16e113-hue.github.io/omikuji/">
+<meta property="og:image" content="https://nc16e113-hue.github.io/omikuji/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="今日の運勢｜デジタルおみくじ">
+<meta name="twitter:description" content="毎日ひける無料のおみくじ。今日の運勢・ラッキーカラー・アイテム・ひとことがわかる。">
+<meta name="twitter:image" content="https://nc16e113-hue.github.io/omikuji/assets/ogp.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎋</text></svg>">
+<style>
+  :root { --red:#b3282d; --red2:#8f1f23; --gold:#d9b25b; --cream:#fbf6ec; --ink:#3a2320; --muted:#8a6f68; --line:#eaddc7; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; min-height:100vh; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Mincho ProN","Yu Mincho","Hiragino Sans","Yu Gothic","Segoe UI",serif;
+    background:linear-gradient(170deg,#b3282d 0%,#8f1f23 100%); background-attachment:fixed; }
+  .wrap { max-width:480px; margin:0 auto; padding:26px 18px 60px; }
+  .brand { text-align:center; color:var(--gold); font-weight:800; letter-spacing:0.14em; font-size:15px; margin-bottom:16px; }
+  .card { background:var(--cream); border-radius:22px; padding:30px 24px; box-shadow:0 18px 48px rgba(60,10,10,0.35); border:3px solid var(--gold); }
+  .intro { text-align:center; }
+  .intro .torii { font-size:74px; line-height:1; }
+  .intro h1 { font-size:clamp(26px,7vw,34px); margin:10px 0 8px; letter-spacing:0.04em; }
+  .intro p { color:var(--muted); font-size:15px; margin:0 0 22px; }
+  .btn { display:inline-block; border:none; cursor:pointer; background:linear-gradient(180deg,#c8383d,#a52328); color:#fff;
+    font-size:18px; font-weight:800; padding:16px 44px; border-radius:999px; letter-spacing:0.08em;
+    box-shadow:0 8px 20px rgba(120,20,20,0.4); font-family:inherit; }
+  .btn:active { transform:translateY(2px); }
+  .btn.gold { background:linear-gradient(180deg,#e0c070,#c69f47); color:#5a3b12; }
+  .btn-ghost { background:transparent; border:2px solid var(--line); color:var(--muted); font-weight:700;
+    padding:12px 22px; border-radius:999px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .meta { color:var(--muted); font-size:13px; margin-top:14px; }
+  .result { text-align:center; }
+  .fortune { font-size:74px; font-weight:900; line-height:1.1; margin:6px 0 4px; color:var(--red); letter-spacing:0.05em; }
+  .fortune-en { color:var(--gold); font-weight:800; letter-spacing:0.2em; font-size:14px; }
+  .desc { font-size:16px; margin:16px 6px 20px; }
+  .lucky { text-align:left; border-top:1px dashed var(--line); border-bottom:1px dashed var(--line); padding:14px 4px; margin:0 0 18px; }
+  .lrow { display:flex; justify-content:space-between; align-items:center; padding:7px 0; font-size:15px; }
+  .lrow .k { color:var(--muted); font-weight:700; }
+  .lrow .v { font-weight:800; }
+  .hitokoto { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:15px; margin:0 0 20px; }
+  .hitokoto .lbl { color:var(--gold); font-weight:800; font-size:12px; letter-spacing:0.08em; display:block; margin-bottom:4px; }
+  .share-row { display:flex; flex-direction:column; gap:10px; }
+  .share-x { background:#000; color:#fff; border:none; border-radius:999px; padding:15px; font-size:16px; font-weight:800; cursor:pointer; text-decoration:none; font-family:inherit; }
+  .copied { color:var(--red); font-size:13px; font-weight:700; height:18px; }
+  .footer { text-align:center; color:var(--gold); font-size:12px; margin-top:22px; opacity:0.9; }
+  .footer a { color:var(--gold); font-weight:700; }
+  [hidden] { display:none !important; }
+  @keyframes pop { 0%{transform:scale(0.6);opacity:0} 60%{transform:scale(1.08)} 100%{transform:scale(1);opacity:1} }
+  .pop { animation:pop 0.5s ease; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">🎋 今日の運勢 おみくじ</div>
+
+  <div class="card" id="introCard">
+    <div class="intro">
+      <div class="torii">⛩️</div>
+      <h1>今日の運勢を占う</h1>
+      <p>毎日ひとつ、今日のあなたの運勢とラッキーが分かります。<br>登録不要・無料。</p>
+      <button class="btn" id="drawBtn">おみくじを引く</button>
+      <div class="meta" id="introMeta"></div>
+    </div>
+  </div>
+
+  <div class="card result" id="resultCard" hidden>
+    <div class="fortune-en" id="rEn"></div>
+    <div class="fortune" id="rFortune"></div>
+    <p class="desc" id="rDesc"></p>
+    <div class="lucky">
+      <div class="lrow"><span class="k">🎨 ラッキーカラー</span><span class="v" id="rColor"></span></div>
+      <div class="lrow"><span class="k">🎁 ラッキーアイテム</span><span class="v" id="rItem"></span></div>
+      <div class="lrow"><span class="k">🔢 ラッキーナンバー</span><span class="v" id="rNum"></span></div>
+    </div>
+    <div class="hitokoto"><span class="lbl">✨ 今日のひとこと</span><span id="rWord"></span></div>
+    <div class="share-row">
+      <a class="share-x" id="shareX" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+      <div class="copied" id="copied"></div>
+      <button class="btn-ghost" id="againBtn">もう一度ひく（おためし）</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>「AI CEO」プロジェクト運営／<a href="https://nc16e113-hue.github.io/ai-business-lab/tools.html" target="_blank" rel="noopener">他の無料コンテンツ</a></p>
+  </div>
+</div>
+
+<script>
+  // 運勢（重み付け：大吉・中吉多め、凶レア）
+  const FORTUNES = [
+    { jp:"大吉", en:"GREAT LUCK", desc:"すべてが上向く最高の日。思いきって動くほど良い流れがきます。" },
+    { jp:"大吉", en:"GREAT LUCK", desc:"追い風の一日。前からやりたかったことに一歩ふみ出すと吉。" },
+    { jp:"中吉", en:"GOOD LUCK", desc:"良い流れ。ていねいに進めば、努力がしっかり実る日です。" },
+    { jp:"中吉", en:"GOOD LUCK", desc:"人とのご縁が幸運を運ぶ日。あいさつと笑顔を大切に。" },
+    { jp:"小吉", en:"SMALL LUCK", desc:"小さな幸運がある日。足元をていねいにすると運が育ちます。" },
+    { jp:"小吉", en:"SMALL LUCK", desc:"ささやかな嬉しいことがありそう。感謝を口に出すと吉。" },
+    { jp:"吉", en:"LUCK", desc:"おだやかで安定した一日。無理をせず、自分のペースでいこう。" },
+    { jp:"吉", en:"LUCK", desc:"平常心が味方する日。いつも通りを積み重ねれば大丈夫。" },
+    { jp:"末吉", en:"FUTURE LUCK", desc:"これから良くなる日。あせらず種をまけば、あとで花ひらきます。" },
+    { jp:"末吉", en:"FUTURE LUCK", desc:"のびしろの日。今日の準備が明日の運を作ります。" },
+    { jp:"凶", en:"BAD LUCK", desc:"今日は守りを固めると吉。慎重に動けば、むしろ運が好転します。" },
+  ];
+  const COLORS = ["赤","青","緑","黄","白","金","紫","ピンク","水色","橙","藍","若草色"];
+  const ITEMS = ["あたたかい飲み物","手帳","イヤホン","お守り","チョコレート","青いペン","ハンカチ","観葉植物","音楽","カメラ","スニーカー","地図"];
+  const WORDS = [
+    "迷ったら、ワクワクする方へ。",
+    "小さな親切が、大きな運を呼びます。",
+    "深呼吸ひとつで、流れは変わる。",
+    "今日の『ありがとう』が、明日の縁になる。",
+    "うまくいかない日ほど、次のヒントが隠れてる。",
+    "がんばりすぎず、でも、あきらめず。",
+    "笑顔は、いちばん手軽な開運アイテム。",
+    "はじめの一歩は、小さくていい。",
+    "自分をほめる日にしよう。よくやってる。",
+    "焦らなくて大丈夫。ちゃんと前に進んでる。"
+  ];
+
+  function todayNo(){ const epoch=Date.UTC(2026,0,1); return Math.floor((Date.now()-epoch)/86400000); }
+  function pick(arr, seed){ return arr[((seed % arr.length)+arr.length) % arr.length]; }
+
+  const introCard=document.getElementById("introCard");
+  const resultCard=document.getElementById("resultCard");
+  const SHARE_URL="https://nc16e113-hue.github.io/omikuji/";
+
+  function draw(daily){
+    const d = todayNo();
+    const f = daily ? pick(FORTUNES, d*3 % FORTUNES.length) : FORTUNES[Math.floor(Math.random()*FORTUNES.length)];
+    const seed = daily ? d : Math.floor(Math.random()*99991);
+    const color = pick(COLORS, seed*7+3);
+    const item = pick(ITEMS, seed*13+5);
+    const num = ((seed*17+7) % 9) + 1;
+    const word = pick(WORDS, seed*11+2);
+
+    document.getElementById("rEn").textContent = f.en;
+    document.getElementById("rFortune").textContent = f.jp;
+    document.getElementById("rDesc").textContent = f.desc;
+    document.getElementById("rColor").textContent = color;
+    document.getElementById("rItem").textContent = item;
+    document.getElementById("rNum").textContent = num;
+    document.getElementById("rWord").textContent = word;
+
+    const shareText = `今日の運勢は【${f.jp}】でした！\n🎨ラッキーカラー：${color}\n✨${word}\n\nあなたの今日の運勢は？ #今日の運勢`;
+    document.getElementById("shareX").href =
+      `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(SHARE_URL)}`;
+
+    introCard.hidden = true;
+    resultCard.hidden = false;
+    resultCard.classList.remove("pop"); void resultCard.offsetWidth; resultCard.classList.add("pop");
+    document.getElementById("copied").textContent = "";
+    try { localStorage.setItem("omikuji_day", String(d)); } catch(e){}
+  }
+
+  document.getElementById("drawBtn").addEventListener("click", ()=>draw(true));
+  document.getElementById("againBtn").addEventListener("click", ()=>draw(false));
+
+  // 今日すでに引いていたら、その旨だけ表示（毎日ひく動機）
+  try {
+    const last = localStorage.getItem("omikuji_day");
+    if (last !== null && Number(last) === todayNo()) {
+      document.getElementById("introMeta").textContent = "※今日はもう引きました。もう一度引くと結果を見られます";
+    } else {
+      document.getElementById("introMeta").textContent = "1日1回、今日の運勢が占えます";
+    }
+  } catch(e){ document.getElementById("introMeta").textContent = "1日1回、今日の運勢が占えます"; }
+</script>
+</body>
+</html>
